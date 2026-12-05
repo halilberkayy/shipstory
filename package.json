@@ -1,0 +1,40 @@
+{
+  "name": "shipstory",
+  "version": "0.1.0",
+  "description": "Turn any git repository's history into a shareable, story-style year in review.",
+  "type": "module",
+  "bin": {
+    "shipstory": "bin/shipstory.js"
+  },
+  "exports": {
+    "./stats": "./src/stats.js"
+  },
+  "files": [
+    "bin",
+    "src"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "git",
+    "github",
+    "wrapped",
+    "year-in-review",
+    "statistics",
+    "cli",
+    "commits",
+    "contributors"
+  ],
+  "author": "Halil Berkay Şahin (https://github.com/halilberkayy)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/halilberkayy/shipstory.git"
+  },
+  "homepage": "https://github.com/halilberkayy/shipstory#readme",
+  "bugs": "https://github.com/halilberkayy/shipstory/issues"
+}

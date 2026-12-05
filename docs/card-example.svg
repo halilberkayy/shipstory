@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#d9472b"/>
+  <circle cx="1080" cy="90" r="210" fill="#f2a516"/>
+  <circle cx="1080" cy="90" r="120" fill="#174d3c"/>
+  <text x="72" y="120" font-family="'Avenir Next', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="30" font-weight="600" fill="#fbf1dc">2025</text>
+  <text x="72" y="210" font-family="'Avenir Next', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="76" font-weight="800" fill="#fbf1dc">honojs/hono</text>
+  <text x="72" y="290" font-family="'Avenir Next', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="40" font-weight="700" fill="#201a14">Bug Hunters</text>
+  <text x="72" y="430" font-family="'Avenir Next', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="64" font-weight="800" fill="#fbf1dc">299</text>
+  <text x="72" y="470" font-family="'Avenir Next', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="24" fill="#fbf1dc" opacity="0.82">commits</text>
+  <text x="247" y="430" font-family="'Avenir Next', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="64" font-weight="800" fill="#fbf1dc">+16,338</text>
+  <text x="247" y="470" font-family="'Avenir Next', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="24" fill="#fbf1dc" opacity="0.82">lines added</text>
+  <text x="581" y="430" font-family="'Avenir Next', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="64" font-weight="800" fill="#fbf1dc">9d</text>
+  <text x="581" y="470" font-family="'Avenir Next', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="24" fill="#fbf1dc" opacity="0.82">longest streak</text>
+  <text x="812" y="430" font-family="'Avenir Next', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="64" font-weight="800" fill="#fbf1dc">83</text>
+  <text x="812" y="470" font-family="'Avenir Next', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="24" fill="#fbf1dc" opacity="0.82">contributors</text>
+  <rect x="0" y="560" width="1200" height="70" fill="#201a14"/>
+  <text x="72" y="604" font-family="'Avenir Next', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="24" fill="#fbf1dc">Made with Shipstory · github.com/halilberkayy/shipstory</text>
+</svg>
