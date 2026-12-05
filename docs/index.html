@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shipstory: a Wrapped-style year in review for any git repo</title>
+<meta name="description" content="Shipstory turns any GitHub or git repository's history into a shareable, Wrapped-style story: commits, streaks, hotspots, top contributors and a personality. Free, open source CLI.">
+<link rel="canonical" href="https://halilberkayy.github.io/shipstory/">
+<meta name="theme-color" content="#201a14">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Shipstory">
+<meta property="og:title" content="Shipstory: your repo's year, told as a story">
+<meta property="og:description" content="A Wrapped-style year in review for any git repository. One command, one HTML file, no tokens.">
+<meta property="og:url" content="https://halilberkayy.github.io/shipstory/">
+<meta property="og:image" content="https://halilberkayy.github.io/shipstory/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Shipstory: two story slides from honojs/hono's 2025 history">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/bricolage-400-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"SoftwareApplication","name":"Shipstory","url":"https://halilberkayy.github.io/shipstory/","description":"A command-line tool that turns a git repository's history into a shareable, story-style year in review with commits, streaks, hotspots, contributors and a personality.","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Linux, Windows","softwareVersion":"0.1.0","softwareRequirements":"Node.js 22 or newer, git","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"license":"https://opensource.org/licenses/MIT","image":"https://halilberkayy.github.io/shipstory/social-preview.png","downloadUrl":"https://github.com/halilberkayy/shipstory","author":{"@id":"#author"}},
+{"@type":"SoftwareSourceCode","name":"Shipstory source code","codeRepository":"https://github.com/halilberkayy/shipstory","programmingLanguage":"JavaScript","runtimePlatform":"Node.js","license":"https://opensource.org/licenses/MIT","author":{"@id":"#author"}},
+{"@type":"Person","@id":"#author","name":"Halil Berkay Şahin","url":"https://github.com/halilberkayy"}
+]}
+</script>
+<style>
+@font-face{font-family:'Bricolage Grotesque';src:url(fonts/bricolage-400-800-normal.woff2) format('woff2');font-weight:400 800;font-display:swap}
+@font-face{font-family:'Instrument Sans';src:url(fonts/instrument-400-700-normal.woff2) format('woff2');font-weight:400 700;font-display:swap}
+@font-face{font-family:'JetBrains Mono';src:url(fonts/jetbrains-400-normal.woff2) format('woff2');font-weight:400 600;font-display:swap}
+:root{--ink:#201a14;--ink-2:#2c241c;--paper:#fbf1dc;--muted:#d9cfbd;--tomato:#d9472b;--saffron:#f2a516;--pine:#174d3c;--cobalt:#2a3fc4;
+  --display:'Bricolage Grotesque','Avenir Next',system-ui,sans-serif;--body:'Instrument Sans',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace}
+*{box-sizing:border-box;margin:0}
+img{max-width:100%;height:auto}
+.hero>*,.head>*,.bench>*,.split>*,.two>*,.ci>*,.views>*{min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{background:var(--ink);color:var(--paper);font:17px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+a:focus-visible,button:focus-visible,summary:focus-visible,iframe:focus-visible{outline:3px solid var(--saffron);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1160px,100% - 48px);margin-inline:auto}
+header.nav{position:sticky;top:0;z-index:10;background:rgb(32 26 20 / .94);backdrop-filter:saturate(1.2) blur(6px);border-bottom:1px solid rgb(251 241 220 / .08)}
+.nav .wrap{display:flex;align-items:center;gap:28px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;font:700 21px var(--display);text-decoration:none}
+.brand img{width:30px;height:30px}
+.nav nav{display:flex;gap:22px;margin-left:auto;font-size:15px}
+.nav nav a{text-decoration:none;color:var(--muted)} .nav nav a:hover{color:var(--paper)}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 15px var(--body);padding:10px 16px;border-radius:10px;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .12s ease-out, background .15s}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--saffron);color:var(--ink)} .btn-primary:hover{background:#ffb72e}
+.btn-ghost{border-color:rgb(251 241 220 / .3);color:var(--paper);background:transparent} .btn-ghost:hover{border-color:var(--paper)}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding:56px 0 72px;min-height:calc(100dvh - 68px)}
+h1{font:800 clamp(44px,6vw,76px)/.98 var(--display);letter-spacing:-.03em;max-width:12ch}
+.lead{margin-top:22px;font-size:20px;line-height:1.5;color:var(--muted);max-width:34ch}
+.cmd{margin-top:30px;display:flex;align-items:center;gap:10px;background:var(--ink-2);border:1px solid rgb(251 241 220 / .12);border-radius:12px;padding:8px 8px 8px 18px;max-width:560px}
+.cmd code{white-space:normal!important;overflow-wrap:break-word;line-height:1.5;font:15px var(--mono);color:var(--saffron);white-space:nowrap;overflow-x:auto;flex:1;scrollbar-width:none}
+.cmd code::-webkit-scrollbar{display:none}
+.cmd button{flex:none}
+.actions{display:flex;gap:12px;margin-top:16px;flex-wrap:wrap}
+.phone{justify-self:center;width:min(380px,100%);aspect-ratio:9/16;border-radius:26px;overflow:hidden;background:#000;box-shadow:0 0 0 10px #120e0a,0 40px 80px rgb(0 0 0 / .5)}
+.phone iframe{width:100%;height:100%;border:0;display:block}
+.caption{margin-top:18px;text-align:center;font-size:14px;color:var(--muted)}
+section{padding:96px 0}
+h2{font:750 clamp(32px,4vw,48px)/1.05 var(--display);letter-spacing:-.02em;max-width:18ch}
+.sub{margin-top:14px;color:var(--muted);max-width:60ch;font-size:18px}
+.strip{margin-top:44px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.strip figure img{width:100%;border-radius:16px;display:block;aspect-ratio:9/16;object-fit:cover}
+.strip figcaption{margin-top:12px;font-size:15px;color:var(--muted)}
+.strip figcaption b{display:block;color:var(--paper);font:700 18px var(--display)}
+.split{display:grid;grid-template-columns:1fr 1.2fr;gap:56px;align-items:center}
+.split img{width:100%;border-radius:14px;box-shadow:0 30px 60px rgb(0 0 0 / .4)}
+.split ul{margin-top:22px;padding-left:20px;color:var(--muted)} .split li{margin:6px 0}
+.band{background:var(--paper);color:var(--ink)}
+.band .sub{color:#5c5144}
+pre{margin-top:32px;background:var(--ink);color:var(--paper);border-radius:12px;padding:22px 24px;overflow-x:auto;font:14.5px/1.7 var(--mono)}
+pre .c{color:#a99d89}
+table{margin-top:28px;width:100%;border-collapse:collapse;font-size:16px}
+th,td{text-align:left;padding:12px 14px 12px 0;vertical-align:top}
+th{font:600 14px var(--body);color:#5c5144;border-bottom:2px solid var(--ink)}
+td code{font:14px var(--mono);white-space:nowrap}
+tbody tr+tr td{border-top:1px solid #e3d6bd}
+.faq>*{max-width:780px}
+details{border-top:1px solid rgb(251 241 220 / .14);padding:20px 0}
+details:last-child{border-bottom:1px solid rgb(251 241 220 / .14)}
+summary{cursor:pointer;font:650 20px var(--display);list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:'+';font-weight:400;color:var(--saffron)}
+details[open] summary::after{content:'−'}
+details p{margin-top:12px;color:var(--muted);max-width:66ch}
+.close{text-align:left;background:#b8391f}
+.close h2{max-width:16ch}
+.close .cmd{background:rgb(32 26 20 / .25);border-color:rgb(251 241 220 / .25)}
+.close .cmd code{color:var(--paper)}
+footer{padding:40px 0 56px;color:var(--muted);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+footer a{color:var(--paper)}
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;min-height:0;padding-top:40px}
+  .strip{grid-template-columns:repeat(2,1fr)}
+  .split{grid-template-columns:1fr}
+  .nav nav a.opt{display:none}
+}
+@media (max-width:520px){.nav nav{display:none}.nav .btn{margin-left:auto}.strip{gap:12px}}
+@media (max-width:600px){td code{white-space:normal;overflow-wrap:anywhere}th,td{padding-right:10px}}
+@media (max-width:560px){.cmd{flex-wrap:wrap;padding:12px}.cmd code{flex-basis:100%;white-space:normal!important;overflow-wrap:break-word}.cmd button{width:100%;justify-content:center}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="./"><img src="logo.svg" alt="" width="30" height="30">Shipstory</a>
+  <nav aria-label="Main"><a class="opt" href="#story">What's inside</a><a class="opt" href="#options">Options</a><a href="#faq">FAQ</a><a href="https://github.com/halilberkayy/shipstory">GitHub</a></nav>
+  <a class="btn btn-primary" href="#install">Install</a>
+</div></header>
+
+<main>
+<div class="wrap hero">
+  <div>
+    <h1>Your repo's year, told as a story.</h1>
+    <p class="lead">A Wrapped-style year in review for any git repository. One command, one HTML file, no tokens.</p>
+    <div class="cmd" id="install"><code>npx github:halilberkayy/shipstory owner/repo --open</code><button class="btn btn-primary" data-copy="npx github:halilberkayy/shipstory owner/repo --open">Copy</button></div>
+    <div class="actions"><a class="btn btn-ghost" href="https://github.com/halilberkayy/shipstory">View on GitHub</a><a class="btn btn-ghost" href="demo/honojs-hono-2025.html">Open the full demo</a></div>
+  </div>
+  <div>
+    <div class="phone"><iframe src="demo/honojs-hono-2025.html" title="Shipstory demo: honojs/hono in 2025" loading="lazy"></iframe></div>
+    <p class="caption">Live demo: honojs/hono in 2025. Tap the right side to move.</p>
+  </div>
+</div>
+
+<section id="story" class="wrap">
+  <h2>A dozen slides, all from git log</h2>
+  <p class="sub">Every number comes from your repository's history. Nothing is sent anywhere, and email addresses never reach the output.</p>
+  <div class="strip">
+    <figure><img src="slide-commits.png" alt="Slide: 299 commits landed, about 5.7 a week" loading="lazy" width="405" height="720"><figcaption><b>Commits and lines</b>Commits per week, active days, lines added and deleted.</figcaption></figure>
+    <figure><img src="slide-rhythm.png" alt="Slide: the rhythm, Fridays, peak hour 5pm, hourly bar chart" loading="lazy" width="405" height="720"><figcaption><b>The rhythm</b>Peak weekday and hour in each author's own timezone.</figcaption></figure>
+    <figure><img src="slide-languages.png" alt="Slide: spoken in TypeScript, 92.6 percent" loading="lazy" width="405" height="720"><figcaption><b>Languages and hotspots</b>Which files and languages took the most change.</figcaption></figure>
+    <figure><img src="slide-personality.png" alt="Slide: this repo's personality, Bug Hunters" loading="lazy" width="405" height="720"><figcaption><b>A personality</b>Night Owls, Bug Hunters, Demolition Crew and more, with the number behind it.</figcaption></figure>
+  </div>
+</section>
+
+<section class="wrap split">
+  <div>
+    <h2>Ends with a card worth posting</h2>
+    <p class="sub">The last slide hands you a 1200×630 share card. Download it as PNG or SVG, or copy a one-line summary.</p>
+    <ul><li>Longest streak, busiest day, top contributors</li><li>Calendar of every day with a commit</li><li>Commit vocabulary and Conventional Commit types</li><li>The biggest single commit of the period</li></ul>
+  </div>
+  <img src="card-example.svg" alt="Share card for honojs/hono in 2025: 299 commits, 16,338 lines added, 9 day streak, 83 contributors, Bug Hunters" loading="lazy" width="1200" height="630">
+</section>
+
+<section id="options" class="band"><div class="wrap">
+  <h2>Any repo, any period</h2>
+  <p class="sub">Point it at a local folder, an owner/name on GitHub, or any git URL you can clone, including GitLab, Bitbucket and private repos your git credentials can reach.</p>
+<pre><span class="c"># a public GitHub repo, one calendar year</span>
+npx github:halilberkayy/shipstory vercel/next.js --year 2025
+
+<span class="c"># the repo you're in, the last 12 months, open in the browser</span>
+npx github:halilberkayy/shipstory . --open
+
+<span class="c"># raw numbers for your own charts or a CI summary</span>
+npx github:halilberkayy/shipstory . --all --json > stats.json</pre>
+  <table>
+    <thead><tr><th>Option</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><code>--year 2025</code></td><td>One calendar year</td></tr>
+      <tr><td><code>--since / --until</code></td><td>Any date range (YYYY-MM-DD). Default: the last 12 months</td></tr>
+      <tr><td><code>--all</code></td><td>The whole history</td></tr>
+      <tr><td><code>--card card.svg</code></td><td>Also write the share card</td></tr>
+      <tr><td><code>--json</code></td><td>Print the stats instead of writing HTML</td></tr>
+      <tr><td><code>--include-bots</code></td><td>Keep dependabot, renovate and other bot commits</td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<section id="faq" class="wrap faq">
+  <h2>Questions</h2>
+  <div style="margin-top:28px">
+    <details><summary>Is this GitHub Wrapped for a repository?</summary><p>That's the idea: a Spotify Wrapped style recap, but for one repository instead of one person, and built from git history rather than the GitHub API. Shipstory is an independent open source project and not affiliated with Spotify or GitHub.</p></details>
+    <details><summary>Do I need a GitHub token or an account?</summary><p>No. Public repos are cloned anonymously into a temporary folder that is deleted afterwards. For private repos Shipstory uses the git credentials you already have.</p></details>
+    <details><summary>What leaves my machine?</summary><p>Nothing. The story is computed locally and written as one HTML file. The file only loads a web font; everything else is inline. Email addresses are used to merge identities and are never written to the output.</p></details>
+    <details><summary>How is the personality picked?</summary><p>Each personality has a threshold: Night Owls need a quarter of commits between 10pm and 5am, Bug Hunters need 30% fix commits, Marathon Runners a 30-day streak, and so on. The strongest signal wins, and the slide shows the number that earned it.</p></details>
+    <details><summary>Does it work for monorepos and huge repos?</summary><p>Yes. It reads <code>git log --numstat</code> once. Lockfiles and build output folders are skipped so they don't drown the line counts. Very large repos take longer to clone than to analyse.</p></details>
+  </div>
+</section>
+
+<section class="close"><div class="wrap">
+  <h2>Tell your repo's story</h2>
+  <div class="cmd"><code>npx github:halilberkayy/shipstory owner/repo --open</code><button class="btn btn-primary" data-copy="npx github:halilberkayy/shipstory owner/repo --open">Copy</button></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <span>Shipstory is MIT licensed. Made by <a href="https://github.com/halilberkayy">Halil Berkay Şahin</a>.</span>
+  <span>Also by the author: <a href="https://halilberkayy.github.io/groundfile/">Groundfile</a> (AGENTS.md generator), <a href="https://halilberkayy.github.io/designdrift/">Designdrift</a> (design vs build diff)</span>
+</div></footer>
+
+<script>
+for (const b of document.querySelectorAll('[data-copy]')) {
+  b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied'; }
+    catch { b.textContent = 'Select and copy'; }
+    setTimeout(() => (b.textContent = 'Copy'), 1600);
+  });
+}
+</script>
+</body>
+</html>

@@ -23,11 +23,15 @@
     "git",
     "github",
     "wrapped",
+    "github-wrapped",
     "year-in-review",
+    "git-stats",
+    "github-stats",
+    "git-analytics",
+    "commit-history",
     "statistics",
-    "cli",
-    "commits",
-    "contributors"
+    "contributors",
+    "cli"
   ],
   "author": "Halil Berkay Şahin (https://github.com/halilberkayy)",
   "license": "MIT",
@@ -35,6 +39,6 @@
     "type": "git",
     "url": "git+https://github.com/halilberkayy/shipstory.git"
   },
-  "homepage": "https://github.com/halilberkayy/shipstory#readme",
+  "homepage": "https://halilberkayy.github.io/shipstory/",
   "bugs": "https://github.com/halilberkayy/shipstory/issues"
 }

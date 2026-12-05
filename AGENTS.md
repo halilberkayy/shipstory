@@ -1,7 +1,7 @@
-<!-- groundfile:start hash=efb2f8143e13 -->
+<!-- groundfile:start hash=0571b6108543 -->
 # shipstory
 
-Your repo had a year. Shipstory tells it like a story you can tap through: commits, streaks, the files that never got a rest, the hour your team actually codes, and the personality hiding in your git log. Then it hands you a card to share.
+A Wrapped-style year in review for any git or GitHub repository. Shipstory turns commit history into a tappable story of commits, streaks, hotspots, top contributors and a repo personality, then hands you a share card. Website and live demo: halilberkayy.github.io/shipstory.
 
 ## Stack
 
@@ -22,9 +22,10 @@ Before you call a change done, run `npm test` and make sure it passes.
 
 ## Project layout
 
-- `.github/`: CI workflows and GitHub config (1 file).
+- `.github/`: CI workflows and GitHub config (6 files).
+- `assets/`: images, fonts and other assets (1 file).
 - `bin/` (1 file).
-- `docs/`: documentation (2 files).
+- `docs/`: documentation (19 files).
 - `src/`: source code (4 files).
 - `test/`: tests (2 files).
 
@@ -32,6 +33,7 @@ Before you call a change done, run `npm test` and make sure it passes.
 
 - ES modules (`"type": "module"`)
 - Node.js >=22
+- Keep `CHANGELOG.md` updated for user-facing changes
 - Match the style of the surrounding code before introducing a new pattern.
 
 ## Tests
