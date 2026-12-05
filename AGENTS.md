@@ -1,4 +1,4 @@
-<!-- groundfile:start hash=c22a64f63143 -->
+<!-- groundfile:start hash=efb2f8143e13 -->
 # shipstory
 
 Your repo had a year. Shipstory tells it like a story you can tap through: commits, streaks, the files that never got a rest, the hour your team actually codes, and the personality hiding in your git log. Then it hands you a card to share.
@@ -43,6 +43,10 @@ Before you call a change done, run `npm test` and make sure it passes.
 
 - GitHub Actions (`.github/workflows/ci.yml`).
 - CI runs: `npm test`. Run the same locally before pushing.
+
+## Git
+
+- Default branch: `main`. Work on a branch; do not push to it directly unless asked.
 <!-- groundfile:end -->
 
 ## Notes for agents
