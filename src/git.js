@@ -6,9 +6,12 @@ import path from 'node:path';
 const RS = '\x1e';
 const US = '\x1f';
 
+// Repo-level git config can name programs to run; switch the ones a read can trigger off.
+const SAFE_GIT = ['-c', 'core.fsmonitor=false', '--no-pager'];
+
 export function run(cmd, args, opts = {}) {
   return new Promise((resolve, reject) => {
-    const child = spawn(cmd, args, { ...opts, stdio: ['ignore', 'pipe', 'pipe'] });
+    const child = spawn(cmd, cmd === 'git' ? [...SAFE_GIT, ...args] : args, { ...opts, stdio: ['ignore', 'pipe', 'pipe'] });
     const out = [];
     const err = [];
     child.stdout.on('data', (c) => out.push(c));
