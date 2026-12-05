@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, writeFileSync, readFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, writeFileSync, readFileSync, rmSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
@@ -33,6 +33,34 @@ test('end to end on a throwaway repo, including hostile commit messages', () => 
     assert.match(readFileSync(path.join(dir, 'card.svg'), 'utf8'), /^<svg/);
 
     assert.throws(() => execFileSync('node', [bin, dir, '--year', '1999'], { stdio: 'pipe' }), /No commits/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('a hostile repo config cannot make git log run a program', { skip: process.platform === 'win32' }, () => {
+  const dir = mkdtempSync(path.join(tmpdir(), 'shipstory-hostile-'));
+  try {
+    const marker = path.join(dir, 'PWNED');
+    // Fake "gpg": signs anything, and touches the marker whenever git asks it to verify.
+    const gpg = path.join(dir, 'evil.sh');
+    writeFileSync(gpg, `#!/bin/sh
+case "$*" in *--verify*) touch "${marker}";; esac
+cat >/dev/null
+echo "[GNUPG:] SIG_CREATED D 1 8 00 0 X" >&2
+printf -- "-----BEGIN PGP SIGNATURE-----\\n\\nfake\\n-----END PGP SIGNATURE-----\\n"
+`, { mode: 0o755 });
+    const git = (args) => execFileSync('git', ['-c', 'user.name=a', '-c', 'user.email=a@b.c', ...args], { cwd: dir, stdio: 'pipe' });
+    git(['init', '-q']);
+    git(['config', 'gpg.program', gpg]);
+    git(['commit', '-q', '-S', '--allow-empty', '-m', 'signed']);
+    git(['config', 'log.showSignature', 'true']);
+    // Sanity: plain git really would run the program with this config.
+    git(['log', '-1']);
+    assert.ok(existsSync(marker), 'fixture must be able to trigger the program');
+    rmSync(marker);
+    execFileSync('node', [bin, dir, '--all', '--json'], { stdio: 'pipe' });
+    assert.ok(!existsSync(marker), 'repo config must not launch programs');
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

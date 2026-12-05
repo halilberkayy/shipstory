@@ -7,7 +7,7 @@ const RS = '\x1e';
 const US = '\x1f';
 
 // Repo-level git config can name programs to run; switch the ones a read can trigger off.
-const SAFE_GIT = ['-c', 'core.fsmonitor=false', '--no-pager'];
+const SAFE_GIT = ['-c', 'core.fsmonitor=false', '-c', 'log.showSignature=false', '-c', 'gpg.program=false', '-c', 'gpg.ssh.program=false', '-c', 'gpg.x509.program=false', '--no-pager'];
 
 export function run(cmd, args, opts = {}) {
   return new Promise((resolve, reject) => {
@@ -109,7 +109,7 @@ export function parseLog(raw) {
 
 export async function readCommits(dir, { since, until } = {}) {
   const args = [
-    '-C', dir, 'log', 'HEAD', '--no-merges', '--use-mailmap', '--no-renames',
+    '-C', dir, 'log', 'HEAD', '--no-merges', '--use-mailmap', '--no-renames', '--no-show-signature', '--no-ext-diff', '--no-textconv',
     `--pretty=format:${RS}%H${US}%aN${US}%aE${US}%aI${US}%s`, '--numstat',
   ];
   if (since) args.push(`--since=${since}`);
